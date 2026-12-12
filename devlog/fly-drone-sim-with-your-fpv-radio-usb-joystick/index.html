@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google-adsense-account" content="ca-pub-9013562180922911" />
+    <title>Fly Drone Sim with your own FPV radio: a USB joystick setup guide · Cowork Game Studio</title>
+    <meta name="description" content="How to use your FPV radio as a USB joystick in the browser version of Drone Sim: radio mode, stick mode, axis mapping, reversing channels, arming with a switch, and fixes for common problems." />
+    <link rel="canonical" href="https://coworkgamestudio.com/devlog/fly-drone-sim-with-your-fpv-radio-usb-joystick/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#05070d" />
+    <meta property="og:site_name" content="Cowork Game Studio" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Fly Drone Sim with your own FPV radio: a USB joystick setup guide · Cowork Game Studio" />
+    <meta property="og:description" content="How to use your FPV radio as a USB joystick in the browser version of Drone Sim: radio mode, stick mode, axis mapping, reversing channels, arming with a switch, and fixes for common problems." />
+    <meta property="og:url" content="https://coworkgamestudio.com/devlog/fly-drone-sim-with-your-fpv-radio-usb-joystick/" />
+    <meta property="og:image" content="https://coworkgamestudio.com/img/drone-radio-setup-1280.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Fly Drone Sim with your own FPV radio: a USB joystick setup guide", "description": "How to use your FPV radio as a USB joystick in the browser version of Drone Sim: radio mode, stick mode, axis mapping, reversing channels, arming with a switch, and fixes for common problems.", "datePublished": "2026-12-12", "image": "https://coworkgamestudio.com/img/drone-radio-setup-1280.jpg", "author": {"@type": "Organization", "name": "Cowork Game Studio", "url": "https://coworkgamestudio.com/"}, "publisher": {"@type": "Organization", "name": "Cowork Game Studio", "url": "https://coworkgamestudio.com/"}, "mainEntityOfPage": "https://coworkgamestudio.com/devlog/fly-drone-sim-with-your-fpv-radio-usb-joystick/"}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Cowork Game Studio home"><img src="/favicon.svg" alt="" width="34" height="34" />Cowork <span>Game</span> Studio</a>
+        <nav class="site-nav" aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/games/">Games</a></li><li><a href="/devlog/" aria-current="page">Devlog</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="wrap">
+        <div class="prose">
+          <p class="breadcrumb"><a href="/devlog/">Devlog</a> / Guide</p>
+          <h1>Fly Drone Sim with your own FPV radio: a USB joystick setup guide</h1>
+          <p class="meta">By Cowork Game Studio · Published <time datetime="2026-12-12">12 December 2026</time> · Drone Sim</p>
+          <figure><img src="/img/drone-radio-setup-1280.jpg" width="1280" height="720" alt="Drone Sim's Controller Setup screen with stick mode, reversed throttle and pitch, live channel bars and axis mapping" fetchpriority="high" /><figcaption>Settings &gt; Controller in the browser version, with a radio connected over USB.</figcaption></figure>
+          <p>A gamepad is a fine way to start, but its throttle stick springs back to the middle. Real FPV flying uses a throttle that stays where you leave it, and your thumbs learn exactly how far each stick travels. The fastest way to build that feel on the ground is to practise with the same radio you fly with.</p>
+          <p>Since version 1.0.64, <a href="/games/drone-sim/">Drone Sim</a> supports FPV radios that connect by USB in joystick mode. This guide walks through the setup step by step and covers the problems people run into most often.</p>
+
+          <h2>What you need</h2>
+          <ul>
+            <li><strong>A computer</strong> with Chrome or Edge. Radio support is in the browser version of Drone Sim on a computer.</li>
+            <li><strong>An FPV radio with a USB joystick mode</strong> (also called HID or game controller mode). Many radios offer it in their USB settings; your radio's manual will say whether yours does.</li>
+            <li><strong>A USB data cable.</strong> Some cables only charge. If the computer never notices the radio, try another cable first.</li>
+          </ul>
+
+          <h2>Step 1: put the radio in joystick mode</h2>
+          <p>Plug the radio in by USB. Depending on the radio, it either asks what to do with the connection or uses a setting in its USB menu. Choose joystick, not storage: in storage mode the computer sees a drive instead of a controller. Some radios also want their radio module switched off while they act as a joystick, so check the manual if the sticks do not respond.</p>
+          <p>Then open <a href="https://dronesim.coworkgamestudio.com/play/">Drone Sim in the browser</a> and move a stick once. Browsers only report a controller after it has been used, so this small nudge is what lets the game see the radio.</p>
+
+          <h2>Step 2: choose your stick mode</h2>
+          <p>Go to Settings &gt; Controller. At the top you will see both sticks drawn on screen and live bars for throttle, yaw, pitch and roll, so you can check every movement as you set things up.</p>
+          <p>Pick the <strong>stick mode</strong> you fly with. Mode 2 is the most common layout for multirotors: throttle and yaw on the left stick, pitch and roll on the right. If you learned on another layout, pick that one; it is far easier than retraining your thumbs.</p>
+
+          <h2>Step 3: map each stick</h2>
+          <p>Radios do not all report their sticks in the same order, so the game cannot know in advance which axis is which. The <strong>axis mapping</strong> buttons fix that. Select a stick axis, for example the left stick's up-down axis, and then move that stick on the radio. Repeat for the other three. If something gets mixed up, Reset mapping starts over.</p>
+          <p>Check the result with the live bars: move only the throttle stick and only the throttle bar should change. Do the same for yaw, pitch and roll.</p>
+
+          <h2>Step 4: reverse what moves the wrong way</h2>
+          <p>A very common first surprise: throttle reads full power with the stick down, or pushing the right stick forward makes the drone climb its nose instead of diving. That is not a fault, just a different convention between radios and games. Each channel has its own <strong>Reverse</strong> setting: throttle, yaw, pitch and roll. Flip any channel whose bar moves the opposite way to your stick.</p>
+          <p>On many radios, throttle and pitch are the two that need reversing. The rule that matters: with the throttle stick all the way down, the throttle bar should read zero.</p>
+          <p>While you are here, look at <strong>Square gate</strong>. With it on, diagonal stick movements reach full deflection the way a real radio gimbal does, which matters for flips and rolls in Acro.</p>
+
+          <h2>Step 5: arm with a switch</h2>
+          <figure><img src="/img/drone-radio-armed-1280.jpg" width="1280" height="720" alt="Drone Sim flying over the Training Field, armed, with the connected radio's sticks shown in the corner" loading="lazy" /><figcaption>Armed on the Training Field, with the radio's sticks shown live in the corner.</figcaption></figure>
+          <p>Arming works the way it does on a real quad. A switch held on joystick button 1 arms the drone, and switching it off disarms. Keep the throttle all the way down when you arm. Which switch sends button 1 depends on how your radio's joystick output is set up, so if nothing happens, check that part in the radio's own settings.</p>
+          <p>One small change in 1.0.64 makes life easier with a radio: a resting throttle stick no longer scrolls through the menus, so you can leave the throttle down while you browse settings.</p>
+
+          <h2>Step 6: set rates, then fly</h2>
+          <p>Once the sticks are right, the Rates button on the same screen takes you to rates and expo. If you are new to them, our guide on <a href="/devlog/rates-and-expo-explained/">rates and expo</a> explains what each number does. Start with the Beginner preset and the Training Field, then work through <a href="/devlog/gps-angle-acro-flight-modes-explained/">GPS, Angle and Acro</a> as you get comfortable.</p>
+
+          <h2>Common problems and fixes</h2>
+          <ul>
+            <li><strong>The game does not see the radio.</strong> Move a stick after the page has loaded. Check that the radio is in joystick mode, not storage, and try another cable or USB port.</li>
+            <li><strong>Sticks control the wrong thing.</strong> Redo the axis mapping in Settings &gt; Controller, one stick at a time.</li>
+            <li><strong>Throttle is at half or full with the stick down.</strong> Reverse throttle, then confirm the bar reads zero at the bottom.</li>
+            <li><strong>The drone will not arm.</strong> Lower the throttle fully, then check the switch you use is sending joystick button 1.</li>
+            <li><strong>Pitch feels upside down.</strong> Reverse pitch. Forward on the right stick should tilt the nose down and fly forward.</li>
+          </ul>
+
+          <h2>Why practise with your own radio</h2>
+          <p>Simulator time is cheap time. Crashes cost nothing, batteries never run out, and you can repeat the same turn fifty times in an evening. Using the radio you fly with means that muscle memory carries straight over to the field. A simulator cannot teach everything, though: propeller safety, battery care and local flying rules still belong to real-world practice.</p>
+
+          <div class="note"><p>Have a question about this article or found something that does not match the game? Write to us at <a href="mailto:support@coworkgamestudio.com">support@coworkgamestudio.com</a>.</p></div>
+        </div>
+      </article>
+      <div class="wrap">
+        <section class="cta">
+          <h2>Ready to fly?</h2>
+          <p class="muted">Drone Sim runs in the browser on a computer, phone or tablet. No download, no sign-up.</p>
+          <div class="btns"><a class="btn btn-primary" href="https://dronesim.coworkgamestudio.com/play/">Play Drone Sim free</a><a class="btn btn-ghost" href="/games/drone-sim/">Read the game guide</a></div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <h2>Cowork Game Studio</h2>
+            <p>An independent game studio.</p>
+            <address>Email: <a href="mailto:support@coworkgamestudio.com">support@coworkgamestudio.com</a></address>
+          </div>
+          <div>
+            <h2>Explore</h2>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/games/">Games</a></li>
+              <li><a href="/games/drone-sim/">Drone Sim</a></li>
+              <li><a href="/devlog/">Devlog</a></li>
+              <li><a href="/about/">About</a></li>
+              <li><a href="/contact/">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="/privacy/">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms of Use</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="copy">© 2026 Cowork Game Studio. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
