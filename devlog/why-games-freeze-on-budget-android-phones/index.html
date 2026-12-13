@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google-adsense-account" content="ca-pub-9013562180922911" />
+    <title>Why a game can freeze on a budget Android phone, and what we changed in Drone Sim · Cowork Game Studio</title>
+    <meta name="description" content="Behind the scenes of a Drone Sim fix: why 3D games can freeze on entry-level Android phones and tablets, how we found it, what Auto graphics does now, and what you can do if a game stutters." />
+    <link rel="canonical" href="https://coworkgamestudio.com/devlog/why-games-freeze-on-budget-android-phones/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#05070d" />
+    <meta property="og:site_name" content="Cowork Game Studio" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Why a game can freeze on a budget Android phone, and what we changed in Drone Sim · Cowork Game Studio" />
+    <meta property="og:description" content="Behind the scenes of a Drone Sim fix: why 3D games can freeze on entry-level Android phones and tablets, how we found it, what Auto graphics does now, and what you can do if a game stutters." />
+    <meta property="og:url" content="https://coworkgamestudio.com/devlog/why-games-freeze-on-budget-android-phones/" />
+    <meta property="og:image" content="https://coworkgamestudio.com/img/city-chase-1200.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Why a game can freeze on a budget Android phone, and what we changed in Drone Sim", "description": "Behind the scenes of a Drone Sim fix: why 3D games can freeze on entry-level Android phones and tablets, how we found it, what Auto graphics does now, and what you can do if a game stutters.", "datePublished": "2026-12-13", "image": "https://coworkgamestudio.com/img/city-chase-1200.jpg", "author": {"@type": "Organization", "name": "Cowork Game Studio", "url": "https://coworkgamestudio.com/"}, "publisher": {"@type": "Organization", "name": "Cowork Game Studio", "url": "https://coworkgamestudio.com/"}, "mainEntityOfPage": "https://coworkgamestudio.com/devlog/why-games-freeze-on-budget-android-phones/"}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Cowork Game Studio home"><img src="/favicon.svg" alt="" width="34" height="34" />Cowork <span>Game</span> Studio</a>
+        <nav class="site-nav" aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/games/">Games</a></li><li><a href="/devlog/" aria-current="page">Devlog</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="wrap">
+        <div class="prose">
+          <p class="breadcrumb"><a href="/devlog/">Devlog</a> / Behind the scenes</p>
+          <h1>Why a game can freeze on a budget Android phone, and what we changed in Drone Sim</h1>
+          <p class="meta">By Cowork Game Studio · Published <time datetime="2026-12-13">13 December 2026</time> · Drone Sim</p>
+          <figure><img src="/img/city-chase-1200.jpg" width="1200" height="675" alt="Drone Sim racing through a city at night on the chase camera" fetchpriority="high" /><figcaption>The city track: lights, shadows and long views are the parts that cost the most on a small graphics chip.</figcaption></figure>
+          <p>Most of our Sunday posts are guides. This one is a look behind the curtain at a problem we fixed in <a href="/games/drone-sim/">Drone Sim</a> this month, because the same thing happens in many 3D games and the advice at the end works for almost any of them.</p>
+          <p>The short version: a few players on entry-level Android phones and tablets saw the game stop responding for a few seconds, sometimes long enough for Android to offer to close it. The cause was not a crash in our code. The game was simply asking a small graphics chip to do more than it could.</p>
+
+          <h2>What a "freeze" really is</h2>
+          <p>Android watches every app for responsiveness. If an app does not react to a touch within a few seconds, the system reports it as "not responding". Developers see these reports grouped in the store's quality dashboard, with a hint about where the app was stuck.</p>
+          <p>Our reports all looked the same. The game's main thread was waiting for the graphics chip to finish drawing the previous frame, and the chip was still busy. Nothing was broken; the frame was just too heavy. On a phone with a capable graphics chip the same frame takes a few milliseconds. On an older entry-level chip it can take long enough that touches queue up and Android steps in.</p>
+
+          <h2>Why budget devices get hit harder</h2>
+          <p>Three things stack up on entry-level hardware:</p>
+          <ul>
+            <li><strong>A small graphics chip.</strong> Shadows, post-processing and smoothing of jagged edges all cost the graphics chip time on every single frame.</li>
+            <li><strong>Shared memory.</strong> On most phones the processor and the graphics chip share the same memory, so large textures and a busy app compete for the same small pool.</li>
+            <li><strong>Big screens on cheap tablets.</strong> A budget tablet often has a high-resolution display paired with a phone-class chip. More pixels means more work per frame, which is the opposite of what that chip needs.</li>
+          </ul>
+
+          <h2>What our Auto setting used to do</h2>
+          <p>Drone Sim has a Graphics setting with five choices: Auto, Ultra, High, Medium and Low. Most people never touch it, so Auto matters most.</p>
+          <p>Until this fix, Auto made its choice from the kind of device, not from the graphics chip inside it. Every phone started on Medium and every tablet started on High. For most devices that was a good guess. For a budget tablet it meant shadows, post-processing, edge smoothing and larger textures on a chip that was never meant for them, which is exactly the heavy frame we saw in the reports.</p>
+          <p>The game already had two safety nets. It lowers its own render resolution when frames start to slow down, and it can step down a quality tier during a session. Those help with a busy moment, but they react after the slowdown has started. When the starting tier is far too high, the first heavy frames arrive before the safety nets can catch up.</p>
+
+          <h2>What we changed</h2>
+          <p>Auto now looks at the graphics chip the device reports and sorts it into one of three groups:</p>
+          <ul>
+            <li><strong>Entry-level chips</strong> start on <strong>Low</strong>, on both phones and tablets.</li>
+            <li><strong>Mid-range chips on a tablet</strong> start on <strong>Medium</strong> instead of High.</li>
+            <li><strong>Capable chips</strong>, and devices that do not say which chip they have, keep the old choice: Medium on phones, High on tablets.</li>
+          </ul>
+          <p>Two things did not change. The automatic resolution scaling and the in-session step-down still work as before, on top of the new starting point. And if you picked a Graphics level yourself, the game keeps your choice; only Auto behaves differently.</p>
+          <p>Before shipping, we added tests that feed the game a list of real graphics chip names and check which tier Auto picks for each, on phones and on tablets. Those tests failed on the old code and pass on the new one, so the behaviour cannot quietly slip back later. The fix reached Android players in version 1.0.62 on 6 December, and later versions carry it too.</p>
+
+          <h2>Why not just make everything Low?</h2>
+          <p>Because most players have devices that can show more. Shadows and lighting are a big part of why a night city or a forest track feels like a place you are flying through. A setting that protects the weakest devices should not take that away from everyone else. Choosing by graphics chip lets each device start where it is comfortable.</p>
+
+          <h2>If a game stutters on your phone: a checklist</h2>
+          <p>This works for Drone Sim and for most 3D games:</p>
+          <ol>
+            <li><strong>Lower the graphics setting one step.</strong> In Drone Sim it is Settings &gt; Graphics. Low turns off the most expensive effects. If you already chose a level by hand, try Auto again; it now knows more about your device.</li>
+            <li><strong>Turn on an FPS counter if the game has one.</strong> Drone Sim has Show FPS in Settings. It tells you whether a change actually helped.</li>
+            <li><strong>Close other apps.</strong> Apps running in the background share the same memory as the game.</li>
+            <li><strong>Let the phone cool down.</strong> A hot phone slows its own chips down to protect itself. Playing while charging, in direct sun or inside a thick case makes this happen sooner.</li>
+            <li><strong>Restart the game after changing settings</strong> if it still feels slow; it starts fresh with less in memory.</li>
+            <li><strong>Keep the game updated.</strong> Fixes like this one only reach you through updates.</li>
+          </ol>
+
+          <h2>How we find problems like this</h2>
+          <p>Very few people write in to say a game froze. They just close it. That is why we read the store's quality reports regularly and look for patterns: the same kind of device, the same moment in the game, the same place in the code. Once a pattern is clear, we can reproduce it, fix it, and add a test so it stays fixed.</p>
+          <p>If you do run into a problem, telling us helps more than you might think. A short note with your device model and what you were doing is often enough to point us in the right direction.</p>
+          <p>Want to try it yourself? Drone Sim is free on iPhone, Android and in the browser. If you are new to FPV, start with our guide to <a href="/devlog/getting-started-with-fpv-in-drone-sim/">getting started with FPV in Drone Sim</a>.</p>
+
+          <div class="note"><p>Have a question about this article or found something that does not match the game? Write to us at <a href="mailto:support@coworkgamestudio.com">support@coworkgamestudio.com</a>.</p></div>
+        </div>
+      </article>
+      <div class="wrap">
+        <section class="cta">
+          <h2>Ready to fly?</h2>
+          <p class="muted">Drone Sim runs in the browser on a computer, phone or tablet. No download, no sign-up.</p>
+          <div class="btns"><a class="btn btn-primary" href="https://dronesim.coworkgamestudio.com/play/">Play Drone Sim free</a><a class="btn btn-ghost" href="/games/drone-sim/">Read the game guide</a></div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <h2>Cowork Game Studio</h2>
+            <p>An independent game studio.</p>
+            <address>Email: <a href="mailto:support@coworkgamestudio.com">support@coworkgamestudio.com</a></address>
+          </div>
+          <div>
+            <h2>Explore</h2>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/games/">Games</a></li>
+              <li><a href="/games/drone-sim/">Drone Sim</a></li>
+              <li><a href="/devlog/">Devlog</a></li>
+              <li><a href="/about/">About</a></li>
+              <li><a href="/contact/">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="/privacy/">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms of Use</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="copy">© 2026 Cowork Game Studio. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
