@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google-adsense-account" content="ca-pub-9013562180922911" />
+    <title>The music in Bluewind Pass has no audio files. Here is how it plays · Cowork Game Studio</title>
+    <meta name="description" content="Behind the scenes of Bluewind Pass: how a browser game makes its own zither, flute, drums and gong while you play, why the tune changes when a boss arrives, and what we gave up for it." />
+    <link rel="canonical" href="https://coworkgamestudio.com/devlog/bluewind-pass-music-without-audio-files/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#05070d" />
+    <meta property="og:site_name" content="Cowork Game Studio" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="The music in Bluewind Pass has no audio files. Here is how it plays · Cowork Game Studio" />
+    <meta property="og:description" content="Behind the scenes of Bluewind Pass: how a browser game makes its own zither, flute, drums and gong while you play, why the tune changes when a boss arrives, and what we gave up for it." />
+    <meta property="og:url" content="https://coworkgamestudio.com/devlog/bluewind-pass-music-without-audio-files/" />
+    <meta property="og:image" content="https://coworkgamestudio.com/img/bluewind-pass-key-1280.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The music in Bluewind Pass has no audio files. Here is how it plays", "description": "Behind the scenes of Bluewind Pass: how a browser game makes its own zither, flute, drums and gong while you play, why the tune changes when a boss arrives, and what we gave up for it.", "datePublished": "2026-12-20", "image": "https://coworkgamestudio.com/img/bluewind-pass-key-1280.jpg", "author": {"@type": "Organization", "name": "Cowork Game Studio", "url": "https://coworkgamestudio.com/"}, "publisher": {"@type": "Organization", "name": "Cowork Game Studio", "url": "https://coworkgamestudio.com/"}, "mainEntityOfPage": "https://coworkgamestudio.com/devlog/bluewind-pass-music-without-audio-files/"}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Cowork Game Studio home"><img src="/favicon.svg" alt="" width="34" height="34" />Cowork <span>Game</span> Studio</a>
+        <nav class="site-nav" aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/games/">Games</a></li><li><a href="/devlog/" aria-current="page">Devlog</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="wrap">
+        <div class="prose">
+          <p class="breadcrumb"><a href="/devlog/">Devlog</a> / Behind the scenes</p>
+          <h1>The music in Bluewind Pass has no audio files. Here is how it plays</h1>
+          <p class="meta">By Cowork Game Studio · Published <time datetime="2026-12-20">20 December 2026</time> · Bluewind Pass</p>
+          <figure><img src="/img/bluewind-pass-key-1280.jpg" width="1280" height="720" alt="Bluewind Pass key art: a swordsman in blue with two blades, with the hammer guardian, the fire fan mage and the healer behind, in a snowy village at night" fetchpriority="high" /><figcaption>Four heroes, three gates, one snowy night, and not a single sound file.</figcaption></figure>
+          <p>Open the files of <a href="/bluewind-pass/">Bluewind Pass</a>, our new hero defence game, and you will find 3D models, textures and a lot of fonts. You will not find any music. There is no recording of the tune on the title screen, of the war drums, or of the gong that announces a boss.</p>
+          <p>The game still has all of those. Your browser plays them live, note by note, from instructions in the code. This Sunday we look at how that works, in plain words first and with a little detail for anyone who wants to try it.</p>
+
+          <h2>Sheet music instead of a recording</h2>
+          <p>Most games ship their music the way a streaming app does: as a finished recording. Bluewind Pass ships something closer to sheet music, plus a small set of instruments to play it on. Every modern browser has a sound engine built in, meant for exactly this. You can ask it for a tone at a certain pitch, shape how the tone starts and fades, and mix it with others.</p>
+          <p>So a melody in our game is just a short list: start on this beat, play this step of the scale, hold it this long. Four short phrases make up the calm tune and four more make up the battle tune.</p>
+
+          <h2>Five instruments made of simple waves</h2>
+          <p>A plain computer tone sounds like a phone beep. The character comes from how you stack and shape tones. These are the five voices in the game:</p>
+          <ul>
+            <li><strong>Plucked zither.</strong> Three tones on top of each other, the two higher ones quieter. It starts almost instantly, a touch sharp, then settles on the note and loses its brightness as it fades, the way a real string does.</li>
+            <li><strong>Bamboo flute.</strong> A soft tone that swells in, with a slow wobble added after the start and a short puff of filtered noise at the front for the breath.</li>
+            <li><strong>War drum.</strong> A low tone whose pitch drops quickly, plus a very short burst of noise for the hit on the skin.</li>
+            <li><strong>Wood block.</strong> One dry, high click, gone in less than a tenth of a second.</li>
+            <li><strong>Gong.</strong> Five tones that do not line up neatly with each other, each fading at its own speed. That slight clash is what makes it sound like metal.</li>
+          </ul>
+          <p>The same voices serve the sound effects. A finishing skill strikes the gong, a new wave is announced by three drum hits and a rising run on the zither, and a win ends with a longer run and a gong. Because the music and the effects share instruments, they sound like they belong to the same place.</p>
+
+          <h2>A scale that sets the mood</h2>
+          <p>The tunes use five-note scales. With only five notes there are fewer ways for two of them to clash, which is helpful when a sound effect can land on top of the music at any moment.</p>
+          <p>The title, the quiet time between waves and the normal battle all use the same scale: D, F, G, A and C. When a boss appears, two of those notes move. F drops to E flat and C drops to B flat. The melody on the page is the same as in a normal battle, but those two changes are enough to make it darker and more tense.</p>
+
+          <figure><img src="/img/bluewind-pass-desktop-1280.jpg" width="1280" height="720" alt="Bluewind Pass on a computer: heroes fighting bandits on the snowy road, with skills bursting around them" loading="lazy" /><figcaption>During a wave the tempo goes up and the drums come in on more beats.</figcaption></figure>
+
+          <h2>Music that follows the fight</h2>
+          <p>Since nothing is recorded, the game can change the music whenever the situation changes. It has four moods:</p>
+          <ul>
+            <li><strong>Title screen:</strong> 72 beats per minute, zither and flute, no drums.</li>
+            <li><strong>Between waves:</strong> the same calm phrases at 84, with a single soft drum, while you run to the village stalls.</li>
+            <li><strong>Wave:</strong> the battle phrases at 112, with a full drum pattern and wood block.</li>
+            <li><strong>Boss:</strong> 126 beats per minute, the darker scale, a drum on every other step and a gong every fourth phrase.</li>
+          </ul>
+          <p>A change of mood starts the new tune from its first note and fades it in over a little more than half a second. You may not notice the switch itself, but you will probably feel that something has changed.</p>
+
+          <h2>The tricky part is keeping time</h2>
+          <p>A game is busy. If the code simply said "play the next note now" on every beat, a heavy moment on screen would delay a note, and the ear is very good at hearing a late drum.</p>
+          <p>The answer is to plan ahead. The game regularly looks about a third of a second into the future and hands the sound engine every note that falls in that window, each with its exact start time. The sound engine keeps its own clock, so the beat can stay steady even when a frame takes longer than it should. If you build something like this yourself, start here. It matters more than any instrument.</p>
+
+          <h2>What we gain, and what we give up</h2>
+          <p>The gains are practical:</p>
+          <ul>
+            <li>No music to download, so there is less to wait for before the first battle.</li>
+            <li>No audible loop point where a recording ends and starts again.</li>
+            <li>Tempo, scale and instruments can change in the middle of a fight.</li>
+            <li>Adjusting the tune means editing a few numbers, not recording it again.</li>
+          </ul>
+          <p>It is not free of compromises. These instruments suggest a zither and a flute; they do not replace a musician playing one. The tunes are short, so a long session will repeat them. And a rich orchestral score would be the wrong job for this method. For a small village on a mountain pass, a few clear voices fit well.</p>
+
+          <h2>Hear it for yourself</h2>
+          <p>Bluewind Pass is free in your browser. Play it on a computer with headphones if you can, and listen for three moments: the drum that joins when you leave the title screen, the jump in tempo when the first wave arrives, and the gong at the end of a chapter. Music and effects can be switched off with one button if you prefer silence.</p>
+          <p>If you enjoy this kind of story, we also wrote about <a href="/devlog/building-ha-long-bay-in-code/">building Ha Long Bay in code</a> and <a href="/devlog/a-1khz-flight-model-in-a-browser-tab/">running a fast flight model in a browser tab</a>.</p>
+
+          <div class="note"><p>Have a question about this article or found something that does not match the game? Write to us at <a href="mailto:support@coworkgamestudio.com">support@coworkgamestudio.com</a>.</p></div>
+        </div>
+      </article>
+      <div class="wrap">
+        <section class="cta">
+          <h2>Ready to hold the pass?</h2>
+          <p class="muted">Bluewind Pass runs in the browser. No download, no sign-up, no ads.</p>
+          <div class="btns"><a class="btn btn-primary" href="https://bluewind-pass.coworkgamestudio.com/">Play Bluewind Pass free</a><a class="btn btn-ghost" href="/bluewind-pass/">About the game</a></div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <h2>Cowork Game Studio</h2>
+            <p>An independent game studio.</p>
+            <address>Email: <a href="mailto:support@coworkgamestudio.com">support@coworkgamestudio.com</a></address>
+          </div>
+          <div>
+            <h2>Explore</h2>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/games/">Games</a></li>
+              <li><a href="/bluewind-pass/">Bluewind Pass</a></li>
+              <li><a href="/devlog/">Devlog</a></li>
+              <li><a href="/about/">About</a></li>
+              <li><a href="/contact/">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="/privacy/">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms of Use</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="copy">© 2026 Cowork Game Studio. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
