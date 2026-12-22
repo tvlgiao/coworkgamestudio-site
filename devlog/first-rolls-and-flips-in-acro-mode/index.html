@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google-adsense-account" content="ca-pub-9013562180922911" />
+    <title>Your first rolls and flips in Acro: a step-by-step simulator plan · Cowork Game Studio</title>
+    <meta name="description" content="A practice plan for moving to Acro mode in Drone Sim: cruising without self-levelling, coordinated turns, the first roll, the first back flip, and how to recover when the quad gets away from you." />
+    <link rel="canonical" href="https://coworkgamestudio.com/devlog/first-rolls-and-flips-in-acro-mode/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#05070d" />
+    <meta property="og:site_name" content="Cowork Game Studio" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Your first rolls and flips in Acro: a step-by-step simulator plan · Cowork Game Studio" />
+    <meta property="og:description" content="A practice plan for moving to Acro mode in Drone Sim: cruising without self-levelling, coordinated turns, the first roll, the first back flip, and how to recover when the quad gets away from you." />
+    <meta property="og:url" content="https://coworkgamestudio.com/devlog/first-rolls-and-flips-in-acro-mode/" />
+    <meta property="og:image" content="https://coworkgamestudio.com/img/toy-town-fpv-1200.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Your first rolls and flips in Acro: a step-by-step simulator plan", "description": "A practice plan for moving to Acro mode in Drone Sim: cruising without self-levelling, coordinated turns, the first roll, the first back flip, and how to recover when the quad gets away from you.", "datePublished": "2026-12-22", "image": "https://coworkgamestudio.com/img/toy-town-fpv-1200.jpg", "author": {"@type": "Organization", "name": "Cowork Game Studio", "url": "https://coworkgamestudio.com/"}, "publisher": {"@type": "Organization", "name": "Cowork Game Studio", "url": "https://coworkgamestudio.com/"}, "mainEntityOfPage": "https://coworkgamestudio.com/devlog/first-rolls-and-flips-in-acro-mode/"}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Cowork Game Studio home"><img src="/favicon.svg" alt="" width="34" height="34" />Cowork <span>Game</span> Studio</a>
+        <nav class="site-nav" aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/games/">Games</a></li><li><a href="/devlog/" aria-current="page">Devlog</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="wrap">
+        <div class="prose">
+          <p class="breadcrumb"><a href="/devlog/">Devlog</a> / Guide</p>
+          <h1>Your first rolls and flips in Acro: a step-by-step simulator plan</h1>
+          <p class="meta">By Cowork Game Studio · Published <time datetime="2026-12-22">22 December 2026</time> · Drone Sim</p>
+          <figure><img src="/img/toy-town-fpv-1200.jpg" width="1200" height="675" alt="Toy Town in FPV view: the quad&#x27;s camera looks down a street of colourful toy houses towards the next ring" fetchpriority="high" /></figure>
+
+          <p>Sooner or later every FPV pilot wants to switch off the self-levelling and fly Acro. It is how racing and freestyle quads are flown, and it is the only mode where rolls and flips are possible. It is also the mode where most new pilots crash in the first ten seconds and decide it is not for them. This guide is a short, ordered plan for that first week in Acro: what to practise, in which order, and how to get out of trouble. Every step can be done in Drone Sim, in the browser or in the app, with a keyboard, gamepad, touch sticks or a radio that works as a USB joystick.</p>
+
+          <h2>What changes in Acro</h2>
+          <p>In GPS and Angle the right stick sets an <em>angle</em>. Let it go and the quad levels itself. In Acro the right stick sets a <em>rotation speed</em>. Hold it and the quad keeps rotating; centre it and the quad stops rotating and stays at whatever angle it has reached, even upside down. Nothing brings it back to level for you.</p>
+          <p>Two things follow from that. First, every move has two halves: you start a rotation and then you stop it with an equal move the other way. Second, the throttle is entirely yours, as in Angle, and the amount you need changes with the angle of the quad. Tilted, the motors push partly sideways and the quad sinks. Upside down, they push it towards the ground.</p>
+          <p>If those ideas are new, read <a href="/devlog/gps-angle-acro-flight-modes-explained/">GPS, Angle and Acro explained</a> and our <a href="/devlog/throttle-control-hover-and-hold-height/">throttle guide</a> first. Holding height in Angle is the real entry ticket to Acro.</p>
+
+          <h2>Before you start: three settings</h2>
+          <ul>
+            <li><strong>Rates.</strong> Leave them on a preset. Under <strong>Settings → Rates &amp; sensitivity</strong>, Auto picks Beginner for touch and keyboard and Intermediate for a gamepad or transmitter. Beginner is soft near the centre of the stick but still reaches 400 °/s at full stick, enough for a full flip in under a second. Do not raise rates to make flips "easier"; higher rates make the cruising part harder. <a href="/devlog/rates-and-expo-explained/">Rates and expo explained</a> covers what each number does.</li>
+            <li><strong>Camera.</strong> Start with the chase camera behind the quad (press <kbd>C</kbd> or the CAM button). You can see the quad's attitude from the outside, which makes it much easier to tell a roll from a yaw. Move to the FPV camera later in the week.</li>
+            <li><strong>Place.</strong> Use Free Fly on a big, open level: the Training Field, or a large level such as Alpine Valley. No clock, no rings, nothing to hit.</li>
+          </ul>
+          <p>Remember your two escape keys. <kbd>M</kbd> (or the MODE button) switches flight mode, so one press back to GPS levels the quad and brakes it. <kbd>R</kbd> (or RESET) puts the quad back on the ground so you can try again straight away. Crashing is part of the plan.</p>
+
+          <h2>Day 1: climb high, then cruise</h2>
+          <p>Take off in Angle, climb well above the trees, and switch to Acro up there. Height is time: the higher you are, the longer you have to fix a mistake before the ground does it for you.</p>
+          <p>Now fly slow, wide circles. Tilt forwards a little, and when the quad is moving, keep making tiny corrections so the nose stays where you want it. You will notice that the quad does not come back level when you let go; that is normal. Bring it back yourself with a small, opposite touch on the stick. If you feel yourself swinging from side to side, your corrections are too big. Use smaller movements and give each one a moment to work.</p>
+          <p>The goal for day one is boring flying: two minutes of gentle cruising at height without switching back to GPS.</p>
+
+          <h2>Days 2 and 3: coordinated turns</h2>
+          <figure><img src="/img/chase-800.jpg" width="800" height="450" alt="Chase camera view on a phone: the quad flies towards a cyan ring in the Night Loft, with on-screen sticks and ARM, MODE and RESET buttons" loading="lazy" /></figure>
+          <p>In Angle you can turn with yaw alone. In Acro a flat yaw turn wastes speed and feels clumsy. Real pilots bank the quad with roll, then use a little yaw to bring the nose round, and add throttle so the quad does not sink in the turn. It is called a coordinated turn, and it is the move you will use most.</p>
+          <ol>
+            <li>Roll a little to one side, about the angle of a gentle bend on a bicycle.</li>
+            <li>Add yaw in the same direction, so the nose follows the curve.</li>
+            <li>Add throttle to hold height while banked.</li>
+            <li>Roll back to level with the opposite stick, and take the extra throttle away.</li>
+          </ol>
+          <p>Fly figure eights around two points on the ground, first wide and slow, then a little tighter. When they feel smooth, fly the same figure eights at lower height. By the end of day three you should be able to make a turn without checking your thumbs.</p>
+
+          <h2>Day 4: the first roll</h2>
+          <p>A roll is the easiest trick in Acro, and it teaches the rhythm of every other trick: punch, rotate, catch.</p>
+          <ol>
+            <li>Climb high and fly forwards slowly, level.</li>
+            <li>Give a short burst of throttle so the quad gains a little height. This is the "punch".</li>
+            <li>Cut the throttle low and push the roll stick fully to one side. The quad turns over.</li>
+            <li>As it comes back to level, centre the stick and add throttle to catch the fall.</li>
+          </ol>
+          <p>The most common mistake is stopping halfway. The horizon tilts, the picture turns upside down, and instinct says to pull back. Commit to the full movement and let the quad finish the rotation; the catch is where you correct. Cutting the throttle during the rotation also matters: upside down, the motors would otherwise push the quad down towards the ground.</p>
+          <p>Do ten rolls to the left and ten to the right. Your weak side will be obvious, so give it a few extra.</p>
+
+          <h2>Day 5: the first back flip</h2>
+          <p>A flip works like a roll, but on the pitch axis. Most pilots find the back flip easier to start with, because pulling the stick back is a natural move.</p>
+          <ol>
+            <li>From a slow, level cruise at height, punch the throttle briefly.</li>
+            <li>Cut the throttle and pull the right stick fully back. The nose rises and the quad turns over backwards.</li>
+            <li>As it comes back to level, centre the stick and catch with throttle.</li>
+          </ol>
+          <p>Expect to lose height on the first attempts. Watch from the chase camera how much you drop, and start the next one higher. When back flips come out level, try front flips the same way, pushing the stick forwards instead.</p>
+
+          <h2>Days 6 and 7: through the goggles</h2>
+          <p>Switch to the FPV camera. Everything you did this week feels new again, because the horizon now moves instead of the quad. Repeat the plan in a shorter form: a minute of cruising, a few figure eights, five rolls each way, five back flips. Then go to a course you already know from Angle mode, such as Toy Town or the Training Field rings, and fly it slowly in Acro in Free Fly before you try it against the clock.</p>
+          <p>When the course feels manageable, race the AI pilots. The Novice, Rookie and Pilot opponents fly in Angle; the two top tiers, Ace and Pro, fly in Acro, so they show what the mode looks like when it is flown well.</p>
+
+          <h2>When it goes wrong</h2>
+          <ul>
+            <li><strong>Swinging from side to side:</strong> your corrections are too big. Smaller movements, and wait for each one to work.</li>
+            <li><strong>The quad falls in every turn:</strong> you are not adding throttle while banked.</li>
+            <li><strong>Flips end in the ground:</strong> start higher, cut the throttle during the rotation, and catch earlier.</li>
+            <li><strong>Lost and disoriented:</strong> press <kbd>M</kbd> to switch to GPS, let the quad level and stop, and start again.</li>
+          </ul>
+
+          <h2>From the sim to a real quad</h2>
+          <p>Rolls and flips carry over to a real quad, but a real crash costs money and time. Practise until a move works almost every time in the simulator, then try it outdoors high above an open, empty field, with plenty of battery left. Drone Sim's rates follow the same model as real flight controllers, so your stick feel will be close; a real quad still depends on its own weight, motors and tune. Check the local rules for where you are allowed to fly before you take off.</p>
+
+          <div class="note"><p>Have a question about this guide or found something that does not match the game? Write to us at <a href="mailto:support@coworkgamestudio.com">support@coworkgamestudio.com</a>.</p></div>
+          <h2>More from the devlog</h2>
+          <ul>
+            <li><a href="/devlog/gps-angle-acro-flight-modes-explained/">GPS, Angle and Acro: flight modes explained</a></li><li><a href="/devlog/throttle-control-hover-and-hold-height/">Throttle control in an FPV sim: how to hover, hold height and stop drifting</a></li><li><a href="/devlog/rates-and-expo-explained/">Rates and expo explained: tuning Drone Sim's sticks</a></li><li><a href="/devlog/racing-lines-fly-through-rings-fast-and-clean/">Racing lines in an FPV sim: how to fly through rings fast and clean</a></li>
+          </ul>
+        </div>
+      </article>
+      <div class="wrap">
+        <section class="cta">
+          <h2>Ready to fly?</h2>
+          <p class="muted">Drone Sim runs in the browser on a computer, phone or tablet. No download, no sign-up.</p>
+          <div class="btns"><a class="btn btn-primary" href="https://dronesim.coworkgamestudio.com/play/">Play Drone Sim free</a><a class="btn btn-ghost" href="/games/drone-sim/">Read the game guide</a></div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <h2>Cowork Game Studio</h2>
+            <p>An independent game studio.</p>
+            <address>Email: <a href="mailto:support@coworkgamestudio.com">support@coworkgamestudio.com</a></address>
+          </div>
+          <div>
+            <h2>Explore</h2>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/games/">Games</a></li>
+              <li><a href="/games/drone-sim/">Drone Sim</a></li>
+              <li><a href="/devlog/">Devlog</a></li>
+              <li><a href="/about/">About</a></li>
+              <li><a href="/contact/">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="/privacy/">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms of Use</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="copy">© 2026 Cowork Game Studio. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
