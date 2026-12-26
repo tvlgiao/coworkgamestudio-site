@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google-adsense-account" content="ca-pub-9013562180922911" />
+    <title>FPV camera tilt and field of view explained: which angle to fly · Cowork Game Studio</title>
+    <meta name="description" content="What camera uptilt and field of view do in FPV, why racers tilt the camera up, which angle to start with in Drone Sim, and a simple plan to raise it as your throttle control improves." />
+    <link rel="canonical" href="https://coworkgamestudio.com/devlog/fpv-camera-tilt-and-field-of-view-explained/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#05070d" />
+    <meta property="og:site_name" content="Cowork Game Studio" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="FPV camera tilt and field of view explained: which angle to fly · Cowork Game Studio" />
+    <meta property="og:description" content="What camera uptilt and field of view do in FPV, why racers tilt the camera up, which angle to start with in Drone Sim, and a simple plan to raise it as your throttle control improves." />
+    <meta property="og:url" content="https://coworkgamestudio.com/devlog/fpv-camera-tilt-and-field-of-view-explained/" />
+    <meta property="og:image" content="https://coworkgamestudio.com/img/drone-classes-hangar-1600.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "FPV camera tilt and field of view explained: which angle to fly", "description": "What camera uptilt and field of view do in FPV, why racers tilt the camera up, which angle to start with in Drone Sim, and a simple plan to raise it as your throttle control improves.", "datePublished": "2026-12-26", "image": "https://coworkgamestudio.com/img/drone-classes-hangar-1600.jpg", "author": {"@type": "Organization", "name": "Cowork Game Studio", "url": "https://coworkgamestudio.com/"}, "publisher": {"@type": "Organization", "name": "Cowork Game Studio", "url": "https://coworkgamestudio.com/"}, "mainEntityOfPage": "https://coworkgamestudio.com/devlog/fpv-camera-tilt-and-field-of-view-explained/"}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Cowork Game Studio home"><img src="/favicon.svg" alt="" width="34" height="34" />Cowork <span>Game</span> Studio</a>
+        <nav class="site-nav" aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/games/">Games</a></li><li><a href="/devlog/" aria-current="page">Devlog</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+      </div>
+    </header>
+    <main id="main">
+      <article class="wrap">
+        <div class="prose">
+          <p class="breadcrumb"><a href="/devlog/">Devlog</a> / Guide</p>
+          <h1>FPV camera tilt and field of view explained: which angle to fly</h1>
+          <p class="meta">By Cowork Game Studio · Published <time datetime="2026-12-26">26 December 2026</time> · Drone Sim</p>
+          <figure><img src="/img/drone-classes-hangar-1600.jpg" width="1600" height="900" alt="The drone picker in the hangar, with Strider on a lit pad and cards for all six drones showing top speed, punch and flight time" fetchpriority="high" /></figure>
+
+          <p>Watch a racing quad from the side and you will notice something odd: the camera does not look straight ahead. It points up, sometimes steeply. Put on the goggles and fly with that camera and, at speed, the view looks perfectly natural. Hover with it and you see mostly sky. That angle is called <em>camera tilt</em> or <em>uptilt</em>, and together with the lens width, the <em>field of view</em>, it changes how a quad feels more than almost any other setting. This guide explains what both do, why pilots set them the way they do, and how to pick yours in Drone Sim.</p>
+
+          <h2>Why the camera points up</h2>
+          <p>A quad moves forwards by tilting its nose down. The faster it flies, the further it tilts. A camera fixed straight ahead would then look at the ground for most of a fast run, and the pilot would see the floor instead of the next gate.</p>
+          <p>Uptilt fixes that. If the camera is mounted tilted up by, say, 30 degrees, the view looks level when the quad itself is tilted forwards by about 30 degrees, which is the angle of a fast cruise. So the tilt you choose is really a choice of the speed at which the picture looks "right". Low tilt suits slow, close flying; high tilt suits fast, open flying.</p>
+          <p>The catch is at low speed. With a high tilt, hovering shows mostly sky, and to fly slowly you have to push the nose down further than feels natural. A small, quick throttle input also sends the quad more <em>up</em> than <em>forwards</em>. That is why new pilots usually struggle with the steep angles they see in freestyle videos.</p>
+
+          <h2>What field of view does</h2>
+          <p>Field of view, or FOV, is how wide the lens sees. A wide FOV shows more of the world at the edges, so you see gates, branches and walls earlier, and it gives a strong sense of speed. The price is that things in the middle look smaller and further away than they are. A narrow FOV makes distances easier to judge but hides what is beside you.</p>
+          <p>Real FPV cameras sit somewhere in the middle, and Drone Sim starts at a field of view of 110 degrees, which is close to a typical analog FPV camera. You can change it between 80 and 130 degrees.</p>
+
+          <h2>The settings in Drone Sim</h2>
+          <figure><img src="/img/fpv-800.jpg" width="800" height="450" alt="FPV camera view in the Night Loft: the quad flies through a cyan ring towards numbered rings 2 and 3 along a brick wall" loading="lazy" /></figure>
+          <p>Both settings are in <strong>Settings</strong>, as two sliders: <strong>Camera tilt</strong> (from 0 to 45 degrees, in steps of 5) and <strong>Field of view</strong> (from 80 to 130 degrees, in steps of 5). Changes apply straight away, so you can try a value, fly for a minute and come back. They only affect the FPV camera; the chase camera behind the quad is not changed.</p>
+          <p>Each drone also brings its own usual uptilt when you pick it in the hangar, the way a real build would come:</p>
+          <ul>
+            <li><strong>Dome</strong> (Cinewhoop 3"): 10 degrees, for slow, smooth filming lines.</li>
+            <li><strong>Pip</strong> (Tiny Whoop): 15 degrees, for indoor flying in tight spaces.</li>
+            <li><strong>Condor</strong> (Long Range 7"): 20 degrees, for steady cruising over open ground.</li>
+            <li><strong>Strider</strong> (Freestyle 5") and <strong>Needle</strong> (Toothpick 3"): 25 degrees, an all-round angle.</li>
+            <li><strong>Bolt</strong> (Racer 5"): 35 degrees, for flat-out runs between gates.</li>
+          </ul>
+          <p>After you pick a drone you can still move the Camera tilt slider to any value you like. If the six drones are new to you, <a href="/devlog/drone-classes-six-airframes-one-controller/">our guide to the drone classes</a> explains how each one flies.</p>
+
+          <h2>Which angle should you start with?</h2>
+          <p>Most FPV guides agree on the same advice for beginners: start low and raise the angle slowly. A good first setting is between 15 and 20 degrees. At that angle the horizon stays in view while you hover, the quad goes where it looks when you add throttle, and slow flying feels natural.</p>
+          <p>If you started with a cinewhoop or a whoop, you are already there. If you picked Strider or Bolt because they are fast, consider bringing the tilt down to 20 degrees for your first sessions, even if it feels less like a race build.</p>
+          <p>Leave the field of view at 110 degrees to begin with. Change one setting at a time, otherwise you will not know which one made the difference.</p>
+
+          <h2>A plan to raise the angle</h2>
+          <ol>
+            <li><strong>Learn to hold height at your starting angle.</strong> In Angle mode, fly slow circles at a steady height. When you can do that without thinking, the angle is too low for you, not too high. Our <a href="/devlog/throttle-control-hover-and-hold-height/">throttle guide</a> has drills for this.</li>
+            <li><strong>Add 5 degrees.</strong> Fly the same circles again, then a few laps through rings. The first minute will feel strange: the quad seems to climb when you add throttle. Give it a few flights.</li>
+            <li><strong>Repeat when it feels boring.</strong> When the new angle feels normal and your laps are smooth, add another 5 degrees. Most pilots settle somewhere between 25 and 35 degrees for mixed flying.</li>
+            <li><strong>Go higher only for speed.</strong> Angles above 35 degrees make sense when you fly fast most of the time, as racers do. If you mostly cruise and film, a lower angle will serve you better.</li>
+          </ol>
+          <p>If you ever feel that the quad "floats up" in every turn, or you keep clipping the ground when you slow down, your tilt is probably too high for how fast you fly. Step back 5 degrees. There is no prize for flying a steep angle.</p>
+
+          <h2>Signs your setting is wrong</h2>
+          <ul>
+            <li><strong>You see mostly sky when you hover:</strong> the tilt is high for your speed. Lower it, or fly faster.</li>
+            <li><strong>At speed you see mostly ground:</strong> the tilt is low for your speed. Raise it in one step.</li>
+            <li><strong>Gates come up too fast to react:</strong> try a slightly wider field of view, so you see them earlier.</li>
+            <li><strong>You misjudge distances and clip gate edges:</strong> try a slightly narrower field of view.</li>
+          </ul>
+
+          <h2>From the sim to a real quad</h2>
+          <p>On a real quad the camera angle is set by how the camera sits in its mount, and the lens decides the field of view. If you practise at a fixed tilt in the simulator, set your real camera to the same angle, so your eyes and thumbs expect the same picture. Measure it with the quad sitting level. As with every move you practise in the sim, try it high above an open, empty field first, and check the local rules for where you may fly.</p>
+
+          <div class="note"><p>Have a question about this guide or found something that does not match the game? Write to us at <a href="mailto:support@coworkgamestudio.com">support@coworkgamestudio.com</a>.</p></div>
+          <h2>More from the devlog</h2>
+          <ul>
+            <li><a href="/devlog/drone-classes-six-airframes-one-controller/">Drone classes in Drone Sim</a></li><li><a href="/devlog/throttle-control-hover-and-hold-height/">Throttle control in an FPV sim: how to hover, hold height and stop drifting</a></li><li><a href="/devlog/racing-lines-fly-through-rings-fast-and-clean/">Racing lines in an FPV sim: how to fly through rings fast and clean</a></li><li><a href="/devlog/first-rolls-and-flips-in-acro-mode/">Your first rolls and flips in Acro: a step-by-step simulator plan</a></li>
+          </ul>
+        </div>
+      </article>
+      <div class="wrap">
+        <section class="cta">
+          <h2>Ready to fly?</h2>
+          <p class="muted">Drone Sim runs in the browser on a computer, phone or tablet. No download, no sign-up.</p>
+          <div class="btns"><a class="btn btn-primary" href="https://dronesim.coworkgamestudio.com/play/">Play Drone Sim free</a><a class="btn btn-ghost" href="/games/drone-sim/">Read the game guide</a></div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <h2>Cowork Game Studio</h2>
+            <p>An independent game studio.</p>
+            <address>Email: <a href="mailto:support@coworkgamestudio.com">support@coworkgamestudio.com</a></address>
+          </div>
+          <div>
+            <h2>Explore</h2>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/games/">Games</a></li>
+              <li><a href="/games/drone-sim/">Drone Sim</a></li>
+              <li><a href="/devlog/">Devlog</a></li>
+              <li><a href="/about/">About</a></li>
+              <li><a href="/contact/">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="/privacy/">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms of Use</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="copy">© 2026 Cowork Game Studio. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
